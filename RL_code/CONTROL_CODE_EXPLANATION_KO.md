@@ -551,21 +551,6 @@ Max settling time: 147 s
 
 단, 이 결과는 learned dynamics model 위에서의 결과다. 실제 장비에서는 model mismatch가 있으므로, simulation pass와 hardware pass를 구분해서 설명해야 한다.
 
-### Real hardware test에서의 현재 한계
-
-실제 장비 테스트에서는 목표 5.2 cm로 올라가는 과정에서 5.8 cm를 넘는 overshoot가 관찰되었다. 이것은 DQN이 simulation에서는 적절히 제어했지만, 실제 시스템에서는 최소 pump speed와 tank1 delay 때문에 더 강하게 상승한 것이다.
-
-이 문제를 해결하려면 rule-based override를 추가하는 것보다 RL 설계 자체를 보완하는 것이 더 낫다. rule-based guard는 pass에는 도움이 될 수 있지만, "학습된 강화학습 controller"라는 설명이 약해질 수 있다.
-
-더 좋은 보완 방향:
-
-- `u=0` 또는 더 낮은 pump speed action을 action space에 포함
-- 5.0..5.8 cm 근처에서 `u=0, 4, 6, 8` 같은 낮은 action 데이터를 수집
-- 4.0..5.8 cm 구간에서 `u=8..14` 데이터를 균형 있게 추가
-- recovery data를 추가해 overshoot 이후 내려오는 동작 학습
-- 새 데이터로 dynamics model과 DQN을 다시 학습
-- global evaluation + real short dry-run으로 재검증
-
 ## 5. 평가 기준별 구현 설명
 
 ### Control Accuracy (20 pts)
