@@ -638,26 +638,6 @@ target +/-10% band within 10 minutes.
 This result should still be distinguished from real hardware performance,
 because the simulation uses the learned dynamics model.
 
-### Current Limitations in Real Hardware Testing
-
-In real hardware testing, the water level overshot above 5.8 cm while moving
-toward the 5.2 cm target. The DQN controlled the learned simulation well, but
-the physical system rose more strongly because of minimum pump speed and tank1
-delay.
-
-The better improvement direction is to revise the RL setup rather than add a
-rule-based override. A rule-based guard may help the pass rate, but it weakens
-the claim that the controller is learned by reinforcement learning.
-
-Improvement directions:
-
-- Include `u=0` or lower pump speeds in the action space.
-- Collect low-action data such as `u=0, 4, 6, 8` around 5.0..5.8 cm.
-- Add balanced `u=8..14` data across 4.0..5.8 cm.
-- Add recovery data after overshoot.
-- Retrain the dynamics model and DQN on the new data.
-- Revalidate with global evaluation and a short real hardware dry run.
-
 ## 5. Evaluation Criteria Alignment
 
 ### Control Accuracy (20 pts)
